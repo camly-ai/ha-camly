@@ -8,7 +8,7 @@
           "api_key": "Clé API"
         },
         "data_description": {
-          "api_key": "Depuis platform.camly.ai, rubrique API keys. Une clé de test (cmly_test_…) est gratuite et donne des réponses fictives ; une clé live donne de vraies réponses."
+          "api_key": "Depuis platform.camly.ai, rubrique API keys. Une clé de test (cmly_sk_test_…) est gratuite et donne des réponses fictives ; une clé live donne de vraies réponses."
         }
       },
       "reauth_confirm": {
@@ -18,7 +18,7 @@
           "api_key": "Clé API"
         },
         "data_description": {
-          "api_key": "Depuis platform.camly.ai, rubrique API keys. Une clé de test (cmly_test_…) est gratuite et donne des réponses fictives ; une clé live donne de vraies réponses."
+          "api_key": "Depuis platform.camly.ai, rubrique API keys. Une clé de test (cmly_sk_test_…) est gratuite et donne des réponses fictives ; une clé live donne de vraies réponses."
         }
       }
     },

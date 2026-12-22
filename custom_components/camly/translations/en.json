@@ -8,7 +8,7 @@
           "api_key": "API key"
         },
         "data_description": {
-          "api_key": "From platform.camly.ai, under API keys. A test key (cmly_test_…) is free and gives made-up answers; a live key gives real ones."
+          "api_key": "From platform.camly.ai, under API keys. A test key (cmly_sk_test_…) is free and gives made-up answers; a live key gives real ones."
         }
       },
       "reauth_confirm": {
@@ -18,7 +18,7 @@
           "api_key": "API key"
         },
         "data_description": {
-          "api_key": "From platform.camly.ai, under API keys. A test key (cmly_test_…) is free and gives made-up answers; a live key gives real ones."
+          "api_key": "From platform.camly.ai, under API keys. A test key (cmly_sk_test_…) is free and gives made-up answers; a live key gives real ones."
         }
       }
     },
