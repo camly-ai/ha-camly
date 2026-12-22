@@ -82,6 +82,38 @@ automation:
               message: "The garage is still open. {{ garage.description }}"
 ```
 
+### With Frigate
+
+Frigate tells you *that* a person or a car was there. Camly answers the next question: what did they do? Let Frigate's event decide when to look, and ask one question when the event ends.
+
+```yaml
+automation:
+  - alias: Did the visitor leave a parcel?
+    triggers:
+      - trigger: mqtt
+        topic: frigate/events
+    conditions:
+      - condition: template
+        value_template: >
+          {{ trigger.payload_json.type == 'end'
+             and trigger.payload_json.after.camera == 'front_door'
+             and trigger.payload_json.after.label == 'person' }}
+    actions:
+      - action: camly.ask
+        data:
+          entity_id: camera.front_door
+          question: Is there a parcel or a package on the doormat?
+        response_variable: parcel
+      - if: "{{ parcel.answer }}"
+        then:
+          - action: notify.mobile_app_phone
+            data:
+              title: Parcel delivered
+              message: "{{ parcel.description }}"
+```
+
+Frigate filters the motion for free on your own machine, so Camly is asked only once per real visit. The same pattern works for "Is the gate still open?" after a car event, or "Is a bin at the kerb?" on collection day.
+
 ### Other ideas
 
 - `camly.count`: cars in the driveway, people in the queue at your shop, bins at the kerb.
