@@ -1,5 +1,7 @@
 # Camly for Home Assistant
 
+[![Validate](https://github.com/camly-ai/ha-camly/actions/workflows/validate.yml/badge.svg)](https://github.com/camly-ai/ha-camly/actions/workflows/validate.yml)
+
 Ask any Home Assistant camera a question in plain words, and use the answer in your automations.
 
 - "Is there a parcel on the doormat?" → `true`, with a one-line description
