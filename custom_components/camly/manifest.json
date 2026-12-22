@@ -1,0 +1,18 @@
+{
+  "domain": "camly",
+  "name": "Camly",
+  "codeowners": [
+    "@camly-ai"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "camera"
+  ],
+  "documentation": "https://github.com/camly-ai/ha-camly",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/camly-ai/ha-camly/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "2.0.0"
+}

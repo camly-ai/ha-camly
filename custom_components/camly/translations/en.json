@@ -1,0 +1,183 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Camly",
+        "description": "Camly answers questions about what your cameras see. Create a free account at https://platform.camly.ai, create an API key and paste it here.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "From platform.camly.ai, under API keys. A test key (cmly_test_…) is free and gives made-up answers; a live key gives real ones."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Camly API key",
+        "description": "Camly refused the saved key. Paste a working one.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "From platform.camly.ai, under API keys. A test key (cmly_test_…) is free and gives made-up answers; a live key gives real ones."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Camly does not accept this key.",
+      "cannot_connect": "Camly could not be reached. Check the connection and try again."
+    },
+    "abort": {
+      "single_instance_allowed": "Camly is already set up.",
+      "reauth_successful": "The key was saved."
+    }
+  },
+  "config_subentries": {
+    "watch": {
+      "entry_type": "Watch",
+      "initiate_flow": {
+        "user": "Add a watch",
+        "reconfigure": "Change the watch"
+      },
+      "step": {
+        "user": {
+          "title": "Add a watch",
+          "description": "A watch asks one camera one question on a schedule, and shows the answer as an entity. Each time it asks is one check (about €0.005): every 5 minutes all day is about €1.45 a day, so ask as often as the scene can change and no more.",
+          "data": {
+            "name": "Name",
+            "camera": "Camera",
+            "kind": "Kind of answer",
+            "question": "Question",
+            "interval": "Ask every",
+            "only_when": "Only while this is on",
+            "threshold": "Confidence needed"
+          },
+          "data_description": {
+            "question": "In plain words. Yes or no: \"Is the garage door open?\". A number: \"How many cars are in the driveway?\". A text: \"The number plate of the car at the gate\".",
+            "interval": "Minutes between two checks.",
+            "only_when": "Optional. The watch asks only while this entity is on, home or open, and costs nothing the rest of the time.",
+            "threshold": "How sure Camly must be to answer yes (0.7 by default)."
+          }
+        },
+        "reconfigure": {
+          "title": "Change the watch",
+          "description": "A watch asks one camera one question on a schedule, and shows the answer as an entity. Each time it asks is one check (about €0.005): every 5 minutes all day is about €1.45 a day, so ask as often as the scene can change and no more.",
+          "data": {
+            "camera": "Camera",
+            "kind": "Kind of answer",
+            "question": "Question",
+            "interval": "Ask every",
+            "only_when": "Only while this is on",
+            "threshold": "Confidence needed"
+          },
+          "data_description": {
+            "question": "In plain words. Yes or no: \"Is the garage door open?\". A number: \"How many cars are in the driveway?\". A text: \"The number plate of the car at the gate\".",
+            "interval": "Minutes between two checks.",
+            "only_when": "Optional. The watch asks only while this entity is on, home or open, and costs nothing the rest of the time.",
+            "threshold": "How sure Camly must be to answer yes (0.7 by default)."
+          }
+        }
+      },
+      "error": {
+        "question_length": "Write a question of 3 to 300 characters."
+      },
+      "abort": {
+        "reconfigure_successful": "The watch was changed."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "ask": "Yes or no",
+        "count": "A number",
+        "read": "A text"
+      }
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Ask a yes/no question",
+      "description": "Asks a question about a camera's current picture. The response has answer (true or false), confidence and description.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "The camera whose current picture is checked."
+        },
+        "image_file": {
+          "name": "Picture file",
+          "description": "Instead of a camera: the path of a picture Home Assistant may read."
+        },
+        "question": {
+          "name": "Question",
+          "description": "A question that a look at the picture can answer with yes or no."
+        },
+        "threshold": {
+          "name": "Confidence needed",
+          "description": "How sure Camly must be to answer yes (0.7 by default)."
+        }
+      }
+    },
+    "count": {
+      "name": "Count or measure",
+      "description": "Counts or measures something in a camera's current picture. The response has value.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "The camera whose current picture is checked."
+        },
+        "image_file": {
+          "name": "Picture file",
+          "description": "Instead of a camera: the path of a picture Home Assistant may read."
+        },
+        "question": {
+          "name": "Question",
+          "description": "What to count or measure."
+        },
+        "unit": {
+          "name": "Unit",
+          "description": "Optional: the unit of the number (cars, people, %)."
+        }
+      }
+    },
+    "read": {
+      "name": "Read a text",
+      "description": "Reads a text in a camera's current picture: a plate, a label, a display. The response has text.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "The camera whose current picture is checked."
+        },
+        "image_file": {
+          "name": "Picture file",
+          "description": "Instead of a camera: the path of a picture Home Assistant may read."
+        },
+        "question": {
+          "name": "What to read",
+          "description": "Which text to read."
+        }
+      }
+    },
+    "find": {
+      "name": "Find an item",
+      "description": "Looks for an item in a camera's current picture. The response has found, seen and wanted.",
+      "fields": {
+        "entity_id": {
+          "name": "Camera",
+          "description": "The camera whose current picture is checked."
+        },
+        "image_file": {
+          "name": "Picture file",
+          "description": "Instead of a camera: the path of a picture Home Assistant may read."
+        },
+        "item": {
+          "name": "Item",
+          "description": "The item, described in a few words."
+        },
+        "count": {
+          "name": "How many",
+          "description": "How many must be there, at least."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connecter Camly",
+        "description": "Camly répond à des questions sur ce que voient vos caméras. Créez un compte gratuit sur https://platform.camly.ai, créez une clé API et collez-la ici.",
+        "data": {
+          "api_key": "Clé API"
+        },
+        "data_description": {
+          "api_key": "Depuis platform.camly.ai, rubrique API keys. Une clé de test (cmly_test_…) est gratuite et donne des réponses fictives ; une clé live donne de vraies réponses."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Clé API Camly",
+        "description": "Camly a refusé la clé enregistrée. Collez une clé valide.",
+        "data": {
+          "api_key": "Clé API"
+        },
+        "data_description": {
+          "api_key": "Depuis platform.camly.ai, rubrique API keys. Une clé de test (cmly_test_…) est gratuite et donne des réponses fictives ; une clé live donne de vraies réponses."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Camly n'accepte pas cette clé.",
+      "cannot_connect": "Camly est injoignable. Vérifiez la connexion puis réessayez."
+    },
+    "abort": {
+      "single_instance_allowed": "Camly est déjà configuré.",
+      "reauth_successful": "La clé a été enregistrée."
+    }
+  },
+  "config_subentries": {
+    "watch": {
+      "entry_type": "Surveillance",
+      "initiate_flow": {
+        "user": "Ajouter une surveillance",
+        "reconfigure": "Modifier la surveillance"
+      },
+      "step": {
+        "user": {
+          "title": "Ajouter une surveillance",
+          "description": "Une surveillance pose une question à une caméra à intervalle régulier et affiche la réponse comme une entité. Chaque question est une vérification (environ 0,005 €) : toutes les 5 minutes toute la journée, cela fait environ 1,45 € par jour. Demandez aussi souvent que la scène peut changer, pas plus.",
+          "data": {
+            "name": "Nom",
+            "camera": "Caméra",
+            "kind": "Type de réponse",
+            "question": "Question",
+            "interval": "Demander toutes les",
+            "only_when": "Seulement quand ceci est actif",
+            "threshold": "Confiance requise"
+          },
+          "data_description": {
+            "question": "En langage courant. Oui ou non : « La porte du garage est-elle ouverte ? ». Un nombre : « Combien de voitures dans l'allée ? ». Un texte : « La plaque de la voiture au portail ».",
+            "interval": "Minutes entre deux vérifications.",
+            "only_when": "Facultatif. La surveillance ne demande que lorsque cette entité est active, à la maison ou ouverte, et ne coûte rien le reste du temps.",
+            "threshold": "Le niveau de certitude qu'il faut à Camly pour répondre oui (0,7 par défaut)."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifier la surveillance",
+          "description": "Une surveillance pose une question à une caméra à intervalle régulier et affiche la réponse comme une entité. Chaque question est une vérification (environ 0,005 €) : toutes les 5 minutes toute la journée, cela fait environ 1,45 € par jour. Demandez aussi souvent que la scène peut changer, pas plus.",
+          "data": {
+            "camera": "Caméra",
+            "kind": "Type de réponse",
+            "question": "Question",
+            "interval": "Demander toutes les",
+            "only_when": "Seulement quand ceci est actif",
+            "threshold": "Confiance requise"
+          },
+          "data_description": {
+            "question": "En langage courant. Oui ou non : « La porte du garage est-elle ouverte ? ». Un nombre : « Combien de voitures dans l'allée ? ». Un texte : « La plaque de la voiture au portail ».",
+            "interval": "Minutes entre deux vérifications.",
+            "only_when": "Facultatif. La surveillance ne demande que lorsque cette entité est active, à la maison ou ouverte, et ne coûte rien le reste du temps.",
+            "threshold": "Le niveau de certitude qu'il faut à Camly pour répondre oui (0,7 par défaut)."
+          }
+        }
+      },
+      "error": {
+        "question_length": "Écrivez une question de 3 à 300 caractères."
+      },
+      "abort": {
+        "reconfigure_successful": "La surveillance a été modifiée."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "ask": "Oui ou non",
+        "count": "Un nombre",
+        "read": "Un texte"
+      }
+    }
+  },
+  "services": {
+    "ask": {
+      "name": "Poser une question (oui ou non)",
+      "description": "Pose une question sur l'image actuelle d'une caméra. La réponse contient answer (true ou false), confidence et description.",
+      "fields": {
+        "entity_id": {
+          "name": "Caméra",
+          "description": "La caméra dont l'image actuelle est vérifiée."
+        },
+        "image_file": {
+          "name": "Fichier image",
+          "description": "À la place d'une caméra : le chemin d'une image que Home Assistant peut lire."
+        },
+        "question": {
+          "name": "Question",
+          "description": "Une question à laquelle un regard sur l'image répond par oui ou non."
+        },
+        "threshold": {
+          "name": "Confiance requise",
+          "description": "Le niveau de certitude qu'il faut à Camly pour répondre oui (0,7 par défaut)."
+        }
+      }
+    },
+    "count": {
+      "name": "Compter ou mesurer",
+      "description": "Compte ou mesure quelque chose dans l'image actuelle d'une caméra. La réponse contient value.",
+      "fields": {
+        "entity_id": {
+          "name": "Caméra",
+          "description": "La caméra dont l'image actuelle est vérifiée."
+        },
+        "image_file": {
+          "name": "Fichier image",
+          "description": "À la place d'une caméra : le chemin d'une image que Home Assistant peut lire."
+        },
+        "question": {
+          "name": "Question",
+          "description": "Ce qu'il faut compter ou mesurer."
+        },
+        "unit": {
+          "name": "Unité",
+          "description": "Facultatif : l'unité du nombre (voitures, personnes, %)."
+        }
+      }
+    },
+    "read": {
+      "name": "Lire un texte",
+      "description": "Lit un texte dans l'image actuelle d'une caméra : une plaque, une étiquette, un afficheur. La réponse contient text.",
+      "fields": {
+        "entity_id": {
+          "name": "Caméra",
+          "description": "La caméra dont l'image actuelle est vérifiée."
+        },
+        "image_file": {
+          "name": "Fichier image",
+          "description": "À la place d'une caméra : le chemin d'une image que Home Assistant peut lire."
+        },
+        "question": {
+          "name": "Ce qu'il faut lire",
+          "description": "Quel texte lire."
+        }
+      }
+    },
+    "find": {
+      "name": "Trouver un objet",
+      "description": "Cherche un objet dans l'image actuelle d'une caméra. La réponse contient found, seen et wanted.",
+      "fields": {
+        "entity_id": {
+          "name": "Caméra",
+          "description": "La caméra dont l'image actuelle est vérifiée."
+        },
+        "image_file": {
+          "name": "Fichier image",
+          "description": "À la place d'une caméra : le chemin d'une image que Home Assistant peut lire."
+        },
+        "item": {
+          "name": "Objet",
+          "description": "L'objet, décrit en quelques mots."
+        },
+        "count": {
+          "name": "Combien",
+          "description": "Combien il doit y en avoir, au minimum."
+        }
+      }
+    }
+  }
+}
