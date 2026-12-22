@@ -46,7 +46,8 @@ class CamlyConfigFlow(ConfigFlow, domain=DOMAIN):
             if error is None:
                 return self.async_create_entry(title="Camly", data={CONF_API_KEY: key, CONF_BASE_URL: DEFAULT_BASE_URL})
             errors["base"] = error
-        return self.async_show_form(step_id="user", data_schema=KEY_SCHEMA, errors=errors)
+        return self.async_show_form(step_id="user", data_schema=KEY_SCHEMA, errors=errors,
+                                    description_placeholders={"url": "https://platform.camly.ai"})
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
         return await self.async_step_reauth_confirm()

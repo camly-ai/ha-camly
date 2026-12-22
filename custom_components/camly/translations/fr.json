@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connecter Camly",
-        "description": "Camly répond à des questions sur ce que voient vos caméras. Créez un compte gratuit sur https://platform.camly.ai, créez une clé API et collez-la ici.",
+        "description": "Camly répond à des questions sur ce que voient vos caméras. Créez un compte gratuit sur {url}, créez une clé API et collez-la ici.",
         "data": {
           "api_key": "Clé API"
         },
